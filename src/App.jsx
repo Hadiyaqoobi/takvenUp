@@ -20,10 +20,14 @@ function ScrollToTop() {
 }
 
 function AppContent() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      {/* Home page has its own integrated nav/footer */}
+      {!isHome && <Navbar />}
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -34,7 +38,7 @@ function AppContent() {
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>
-      <Footer />
+      {!isHome && <Footer />}
     </>
   );
 }

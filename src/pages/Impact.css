@@ -2,7 +2,7 @@
 .impact-stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-xl);
+    gap: var(--space-5);
     text-align: center;
 }
 
@@ -10,38 +10,43 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-xl);
+    gap: var(--space-2);
+    padding: var(--space-5);
+    transition: transform var(--transition-base);
+}
+
+.impact-stat:hover {
+    transform: translateY(-2px);
 }
 
 .impact-stat-icon {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-primary-glow);
+    background: var(--color-primary-50);
     color: var(--color-primary);
     border-radius: var(--radius-lg);
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-2);
 }
 
 .impact-stat-number {
-    font-family: var(--font-display);
     font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
+    color: var(--color-text);
 }
 
 .impact-stat-label {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--color-text-secondary);
     line-height: 1.5;
     max-width: 200px;
 }
 
 .impact-stat-source {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--color-text-muted);
     font-style: italic;
 }
@@ -50,7 +55,7 @@
 .facts-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
+    gap: var(--space-5);
 }
 
 .fact-card {
@@ -61,8 +66,8 @@
 .fact-source {
     display: block;
     margin-top: auto;
-    padding-top: var(--space-md);
-    font-size: 0.75rem;
+    padding-top: var(--space-3);
+    font-size: 0.73rem;
     color: var(--color-text-muted);
     font-style: italic;
     border-top: 1px solid var(--color-border);
@@ -70,18 +75,17 @@
 
 /* ── Quote ─────────────────────────────────────────── */
 .impact-quote {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
     font-weight: 500;
     font-style: italic;
-    line-height: 1.6;
+    line-height: 1.55;
+    margin-bottom: var(--space-4);
     color: var(--color-text);
-    margin-bottom: var(--space-lg);
 }
 
 .impact-quote-source {
     color: var(--color-primary);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
 }
 

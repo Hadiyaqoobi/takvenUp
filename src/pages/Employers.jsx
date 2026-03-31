@@ -3,6 +3,7 @@ import {
     ArrowRight, Shield, Brain, Zap, DollarSign,
     Users, Clock, BarChart3, CheckCircle2
 } from 'lucide-react';
+import ScrollReveal from '../components/ScrollReveal';
 import './Employers.css';
 
 const benefits = [
@@ -71,7 +72,7 @@ export default function Employers() {
                         adaptability, multilingual skills, and work ethic under conditions
                         no job simulation can replicate.
                     </p>
-                    <div className="animate-fade-in-up delay-300" style={{ marginTop: 'var(--space-xl)' }}>
+                    <div className="animate-fade-in-up delay-300" style={{ marginTop: 'var(--space-5)' }}>
                         <Link to="/contact" className="btn btn-primary btn-large">
                             Request a Demo <ArrowRight size={18} />
                         </Link>
@@ -82,37 +83,45 @@ export default function Employers() {
             {/* ── Benefits ──────────────────────────────────── */}
             <section className="section">
                 <div className="container">
-                    <span className="section-label">Why Employers Choose TakvenUp</span>
-                    <h2 className="section-title">Smart hiring. Measurable results.</h2>
+                    <ScrollReveal>
+                        <span className="section-label">Why Employers Choose TakvenUp</span>
+                        <h2 className="section-title">Smart hiring. Measurable results.</h2>
+                    </ScrollReveal>
 
                     <div className="grid-3">
                         {benefits.map((b, i) => (
-                            <div key={b.title} className={`card animate-fade-in-up delay-${(i % 3) * 200}`}>
-                                <div className="card-icon"><b.icon size={24} /></div>
-                                <h3 className="card-title">{b.title}</h3>
-                                <p className="card-text">{b.text}</p>
-                            </div>
+                            <ScrollReveal key={b.title} delay={(i % 3) * 100}>
+                                <div className="card">
+                                    <div className="card-icon"><b.icon size={24} /></div>
+                                    <h3 className="card-title">{b.title}</h3>
+                                    <p className="card-text">{b.text}</p>
+                                </div>
+                            </ScrollReveal>
                         ))}
                     </div>
                 </div>
             </section>
 
             {/* ── How It Works ──────────────────────────────── */}
-            <section className="section section-dark">
+            <section className="section section-warm">
                 <div className="container">
-                    <span className="section-label">Getting Started</span>
-                    <h2 className="section-title">Three steps to your strongest team.</h2>
+                    <ScrollReveal>
+                        <span className="section-label">Getting Started</span>
+                        <h2 className="section-title">Three steps to your strongest team.</h2>
+                    </ScrollReveal>
 
                     <div className="employer-steps">
                         {steps.map((s, i) => (
-                            <div key={s.step} className={`employer-step animate-fade-in-up delay-${i * 200}`}>
-                                <div className="employer-step-number text-gradient">{s.step}</div>
-                                <div>
-                                    <h3 className="employer-step-title">{s.title}</h3>
-                                    <p className="card-text">{s.text}</p>
+                            <ScrollReveal key={s.step} delay={i * 120}>
+                                <div className="employer-step">
+                                    <div className="employer-step-number text-gradient">{s.step}</div>
+                                    <div>
+                                        <h3 className="employer-step-title">{s.title}</h3>
+                                        <p className="card-text">{s.text}</p>
+                                    </div>
+                                    {i < steps.length - 1 && <div className="step-connector" />}
                                 </div>
-                                {i < steps.length - 1 && <div className="step-connector" />}
-                            </div>
+                            </ScrollReveal>
                         ))}
                     </div>
                 </div>
@@ -121,36 +130,33 @@ export default function Employers() {
             {/* ── ROI Banner ────────────────────────────────── */}
             <section className="section">
                 <div className="container">
-                    <div className="roi-banner glass">
-                        <div className="roi-content">
-                            <h2 className="section-title" style={{ marginBottom: 'var(--space-md)' }}>
-                                The ROI is clear.
-                            </h2>
-                            <div className="roi-stats">
-                                <div className="roi-stat">
-                                    <CheckCircle2 size={20} className="roi-check" />
-                                    <span>15-20% higher retention vs. standard channels</span>
-                                </div>
-                                <div className="roi-stat">
-                                    <CheckCircle2 size={20} className="roi-check" />
-                                    <span>Up to $9,600 WOTC tax credit per hire</span>
-                                </div>
-                                <div className="roi-stat">
-                                    <CheckCircle2 size={20} className="roi-check" />
-                                    <span>40% faster time-to-fill with AI matching</span>
-                                </div>
-                                <div className="roi-stat">
-                                    <CheckCircle2 size={20} className="roi-check" />
-                                    <span>Zero compliance risk with built-in fairness audits</span>
+                    <ScrollReveal>
+                        <div className="roi-banner">
+                            <div className="roi-content">
+                                <h2 className="section-title" style={{ marginBottom: 'var(--space-3)' }}>
+                                    The ROI is clear.
+                                </h2>
+                                <div className="roi-stats">
+                                    {[
+                                        '15-20% higher retention vs. standard channels',
+                                        'Up to $9,600 WOTC tax credit per hire',
+                                        '40% faster time-to-fill with AI matching',
+                                        'Zero compliance risk with built-in fairness audits',
+                                    ].map((stat) => (
+                                        <div key={stat} className="roi-stat">
+                                            <CheckCircle2 size={20} className="roi-check" />
+                                            <span>{stat}</span>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
+                            <div className="roi-cta">
+                                <Link to="/contact" className="btn btn-primary btn-large">
+                                    Start Hiring <ArrowRight size={18} />
+                                </Link>
+                            </div>
                         </div>
-                        <div className="roi-cta">
-                            <Link to="/contact" className="btn btn-primary btn-large">
-                                Start Hiring <ArrowRight size={18} />
-                            </Link>
-                        </div>
-                    </div>
+                    </ScrollReveal>
                 </div>
             </section>
         </div>

@@ -19,10 +19,9 @@ export default function Navbar() {
     }, [location.pathname]);
 
     const links = [
-        { to: '/', label: 'Home' },
-        { to: '/stories', label: 'Stories' },
-        { to: '/impact', label: 'Impact' },
+        { to: '/', label: 'Product' },
         { to: '/employers', label: 'Employers' },
+        { to: '/stories', label: 'Talent' },
         { to: '/about', label: 'About' },
     ];
 
@@ -30,7 +29,6 @@ export default function Navbar() {
         <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
             <div className="navbar-inner container">
                 <Link to="/" className="navbar-brand">
-                    <span className="navbar-logo">T</span>
                     <span className="navbar-name">TakvenUp</span>
                 </Link>
 

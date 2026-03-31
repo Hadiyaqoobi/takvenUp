@@ -1,4 +1,5 @@
 import { MapPin, Briefcase, Globe, Quote } from 'lucide-react';
+import ScrollReveal from '../components/ScrollReveal';
 import './Stories.css';
 
 const stories = [
@@ -85,51 +86,52 @@ export default function Stories() {
                 <div className="container">
                     <div className="stories-grid">
                         {stories.map((story, i) => (
-                            <article
-                                key={story.name}
-                                className={`story-card animate-fade-in-up delay-${(i % 3) * 2}00`}
-                            >
-                                <div className="story-header">
-                                    <div className="story-avatar">{story.flag}</div>
-                                    <div>
-                                        <h3 className="story-name">{story.name}</h3>
-                                        <div className="story-meta">
-                                            <span><MapPin size={14} /> {story.origin}</span>
-                                            <span><Briefcase size={14} /> {story.years}</span>
+                            <ScrollReveal key={story.name} delay={(i % 2) * 120}>
+                                <article className="story-card">
+                                    <div className="story-header">
+                                        <div className="story-avatar">{story.flag}</div>
+                                        <div>
+                                            <h3 className="story-name">{story.name}</h3>
+                                            <div className="story-meta">
+                                                <span><MapPin size={14} /> {story.origin}</span>
+                                                <span><Briefcase size={14} /> {story.years}</span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div className="story-role">
-                                    <Briefcase size={16} />
-                                    <span>{story.role}</span>
-                                </div>
+                                    <div className="story-role">
+                                        <Briefcase size={16} />
+                                        <span>{story.role}</span>
+                                    </div>
 
-                                <blockquote className="story-quote">
-                                    <Quote size={18} className="story-quote-icon" />
-                                    {story.quote}
-                                </blockquote>
+                                    <blockquote className="story-quote">
+                                        <Quote size={18} className="story-quote-icon" />
+                                        {story.quote}
+                                    </blockquote>
 
-                                <div className="story-skills">
-                                    {story.skills.map(skill => (
-                                        <span key={skill} className="skill-tag">{skill}</span>
-                                    ))}
-                                </div>
-                            </article>
+                                    <div className="story-skills">
+                                        {story.skills.map(skill => (
+                                            <span key={skill} className="skill-tag">{skill}</span>
+                                        ))}
+                                    </div>
+                                </article>
+                            </ScrollReveal>
                         ))}
                     </div>
                 </div>
             </section>
 
-            <section className="section section-dark">
+            <section className="section section-warm">
                 <div className="container-narrow" style={{ textAlign: 'center' }}>
-                    <h2 className="section-title">
-                        These professionals are <span className="text-gradient">ready to work</span>.
-                    </h2>
-                    <p className="section-subtitle" style={{ margin: '0 auto' }}>
-                        Behind every story is a decade of experience, a multilingual advantage,
-                        and a work ethic forged through real challenges — not simulations.
-                    </p>
+                    <ScrollReveal>
+                        <h2 className="section-title">
+                            These professionals are <span className="text-gradient">ready to work</span>.
+                        </h2>
+                        <p className="section-subtitle" style={{ margin: '0 auto' }}>
+                            Behind every story is a decade of experience, a multilingual advantage,
+                            and a work ethic forged through real challenges — not simulations.
+                        </p>
+                    </ScrollReveal>
                 </div>
             </section>
         </div>

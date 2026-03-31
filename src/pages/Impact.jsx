@@ -2,6 +2,7 @@ import {
     TrendingUp, DollarSign, Users, Briefcase,
     Home, GraduationCap, Heart, Globe
 } from 'lucide-react';
+import ScrollReveal from '../components/ScrollReveal';
 import './Impact.css';
 
 const stats = [
@@ -69,18 +70,20 @@ export default function Impact() {
             </section>
 
             {/* ── Key Stats ─────────────────────────────────── */}
-            <section className="section section-dark">
+            <section className="section section-warm">
                 <div className="container">
                     <div className="impact-stats-grid">
                         {stats.map((stat, i) => (
-                            <div key={stat.label} className={`impact-stat animate-fade-in-up delay-${i * 100}`}>
-                                <div className="impact-stat-icon">
-                                    <stat.icon size={24} />
+                            <ScrollReveal key={stat.label} delay={i * 100}>
+                                <div className="impact-stat">
+                                    <div className="impact-stat-icon">
+                                        <stat.icon size={24} />
+                                    </div>
+                                    <div className="impact-stat-number text-gradient">{stat.number}</div>
+                                    <div className="impact-stat-label">{stat.label}</div>
+                                    <div className="impact-stat-source">{stat.source}</div>
                                 </div>
-                                <div className="impact-stat-number text-gradient">{stat.number}</div>
-                                <div className="impact-stat-label">{stat.label}</div>
-                                <div className="impact-stat-source">{stat.source}</div>
-                            </div>
+                            </ScrollReveal>
                         ))}
                     </div>
                 </div>
@@ -89,35 +92,41 @@ export default function Impact() {
             {/* ── Research Facts ────────────────────────────── */}
             <section className="section">
                 <div className="container">
-                    <span className="section-label">Research-Backed</span>
-                    <h2 className="section-title">Every claim, cited. Every number, verified.</h2>
+                    <ScrollReveal>
+                        <span className="section-label">Research-Backed</span>
+                        <h2 className="section-title">Every claim, cited. Every number, verified.</h2>
+                    </ScrollReveal>
 
                     <div className="facts-grid">
                         {facts.map((fact, i) => (
-                            <article key={fact.title} className={`fact-card card animate-fade-in-up delay-${(i % 3) * 200}`}>
-                                <div className="card-icon">
-                                    <fact.icon size={24} />
-                                </div>
-                                <h3 className="card-title">{fact.title}</h3>
-                                <p className="card-text">{fact.text}</p>
-                                <cite className="fact-source">{fact.source}</cite>
-                            </article>
+                            <ScrollReveal key={fact.title} delay={(i % 3) * 100}>
+                                <article className="fact-card card">
+                                    <div className="card-icon">
+                                        <fact.icon size={24} />
+                                    </div>
+                                    <h3 className="card-title">{fact.title}</h3>
+                                    <p className="card-text">{fact.text}</p>
+                                    <cite className="fact-source">{fact.source}</cite>
+                                </article>
+                            </ScrollReveal>
                         ))}
                     </div>
                 </div>
             </section>
 
             {/* ── Quote ──────────────────────────────────────── */}
-            <section className="section section-dark">
+            <section className="section section-warm">
                 <div className="container-narrow" style={{ textAlign: 'center' }}>
-                    <blockquote className="impact-quote">
-                        "Refugees are not a burden. They are future taxpayers, entrepreneurs,
-                        and community builders. Every dollar invested in refugee integration
-                        returns multiples to the economy."
-                    </blockquote>
-                    <p className="impact-quote-source">
-                        — National Bureau of Economic Research
-                    </p>
+                    <ScrollReveal>
+                        <blockquote className="impact-quote">
+                            "Refugees are not a burden. They are future taxpayers, entrepreneurs,
+                            and community builders. Every dollar invested in refugee integration
+                            returns multiples to the economy."
+                        </blockquote>
+                        <p className="impact-quote-source">
+                            — National Bureau of Economic Research
+                        </p>
+                    </ScrollReveal>
                 </div>
             </section>
         </div>

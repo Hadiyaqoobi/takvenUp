@@ -2,52 +2,54 @@
 .employer-steps {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xl);
+    gap: var(--space-6);
     max-width: 700px;
 }
 
 .employer-step {
     display: flex;
-    gap: var(--space-xl);
+    gap: var(--space-5);
     align-items: flex-start;
     position: relative;
 }
 
 .employer-step-number {
-    font-family: var(--font-display);
-    font-size: 2.5rem;
-    font-weight: 900;
+    font-size: 2.25rem;
+    font-weight: 700;
     min-width: 70px;
     line-height: 1;
+    color: var(--color-primary);
 }
 
 .employer-step-title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    margin-bottom: var(--space-xs);
+    font-size: 1.1rem;
+    margin-bottom: var(--space-1);
 }
 
 /* ── ROI Banner ────────────────────────────────────── */
 .roi-banner {
-    border-radius: var(--radius-xl);
-    padding: var(--space-3xl);
+    border-radius: var(--radius-lg);
+    padding: var(--space-7);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-3xl);
+    gap: var(--space-7);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
 }
 
 .roi-stats {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: var(--space-3);
 }
 
 .roi-stat {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
-    font-size: 1rem;
+    gap: var(--space-3);
+    font-size: 0.95rem;
     color: var(--color-text-secondary);
 }
 
@@ -63,12 +65,12 @@
 @media (max-width: 768px) {
     .employer-step {
         flex-direction: column;
-        gap: var(--space-md);
+        gap: var(--space-3);
     }
 
     .roi-banner {
         flex-direction: column;
         text-align: center;
-        padding: var(--space-xl);
+        padding: var(--space-5);
     }
 }

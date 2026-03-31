@@ -1,74 +1,88 @@
-/* ── Page Hero (shared) ──────────────────────────────── */
+/* ── Page Hero (shared — warm cream) ─────────────────── */
 .page-hero {
-    padding: 140px 0 60px;
-    background: linear-gradient(180deg, rgba(245, 158, 11, 0.03) 0%, transparent 100%);
+    padding: 140px 0 64px;
+    background: var(--color-bg);
+    color: var(--color-text);
     border-bottom: 1px solid var(--color-border);
 }
 
+.page-hero .section-label {
+    color: var(--color-primary);
+}
+
 .page-hero-title {
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-    margin-bottom: var(--space-lg);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin-bottom: var(--space-4);
     max-width: 700px;
+    line-height: 1.15;
+    color: var(--color-text);
+}
+
+.page-hero .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .page-hero-subtitle {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     color: var(--color-text-secondary);
     max-width: 600px;
-    line-height: 1.8;
+    line-height: 1.6;
 }
 
 /* ── Stories Grid ───────────────────────────────────── */
 .stories-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-xl);
+    gap: var(--space-5);
 }
 
 .story-card {
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
     transition: all var(--transition-base);
     display: flex;
     flex-direction: column;
-    gap: var(--space-lg);
+    gap: var(--space-4);
 }
 
 .story-card:hover {
     border-color: var(--color-primary);
-    box-shadow: 0 0 30px var(--color-primary-glow);
-    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
 }
 
 .story-header {
     display: flex;
-    gap: var(--space-md);
+    gap: var(--space-3);
     align-items: center;
 }
 
 .story-avatar {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.75rem;
-    background: var(--color-bg-elevated);
+    font-size: 1.5rem;
+    background: var(--color-bg-warm);
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
 }
 
 .story-name {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 700;
 }
 
 .story-meta {
     display: flex;
-    gap: var(--space-md);
+    gap: var(--space-3);
     margin-top: 2px;
 }
 
@@ -76,32 +90,35 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--color-text-muted);
 }
 
 .story-role {
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-md);
-    background: var(--color-primary-glow);
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-primary-50);
     border-radius: var(--radius-sm);
     color: var(--color-primary);
-    font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     width: fit-content;
 }
 
 .story-quote {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--color-text-secondary);
-    line-height: 1.8;
+    line-height: 1.7;
     font-style: italic;
     position: relative;
-    padding-left: var(--space-lg);
+    padding-left: var(--space-4);
     border-left: 2px solid var(--color-primary);
+}
+
+.story-card:hover .story-quote {
+    color: var(--color-text);
 }
 
 .story-quote-icon {
@@ -116,18 +133,25 @@
 .story-skills {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: var(--space-2);
     margin-top: auto;
 }
 
 .skill-tag {
     padding: 4px 12px;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     font-weight: 500;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--color-bg-warm);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     color: var(--color-text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.skill-tag:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-primary-50);
 }
 
 @media (max-width: 768px) {
